@@ -11,7 +11,7 @@ links.forEach(link => {
 });
 
 // =========================
-// Contact Form MongoDB
+// Contact Form
 // =========================
 const form = document.getElementById("contactForm");
 
@@ -27,23 +27,27 @@ if (form) {
         };
 
         try {
-            const response = await fetch("http://localhost:5000/contact", {
+            const response = await fetch("https://formsubmit.co/ajax/sabari09112006@gmail.com", {
                 method: "POST",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
                 },
                 body: JSON.stringify(data)
             });
 
             const result = await response.json();
 
-            alert(result.message);
+            if (!response.ok || String(result.success) !== "true") {
+                throw new Error(result.message);
+            }
 
+            alert("Message sent!");
             form.reset();
 
         } catch (err) {
             console.error(err);
-            alert("Server Connection Failed");
+            alert("Message not sent. Please email me directly.");
         }
     });
 }
