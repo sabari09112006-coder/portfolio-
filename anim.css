@@ -1,0 +1,26 @@
+.loader{position:fixed;inset:0;z-index:20;background:#22d3ee;color:#000;display:grid;place-items:center;font:18vw Anton,Impact,sans-serif;animation:up .8s 1.2s forwards cubic-bezier(.8,0,.2,1)}
+.loader b{font-weight:400;animation:zoom 1.2s both}
+@keyframes up{to{transform:translateY(-100%);visibility:hidden}}
+@keyframes zoom{from{letter-spacing:.5em;opacity:0}}
+.back span{display:inline-block;font-family:inherit;animation:drop .8s calc(1.6s + var(--i)*.1s) both cubic-bezier(.2,1.6,.4,1)}
+@keyframes drop{from{transform:translateY(-100vh) rotate(40deg)}}
+.hero img{animation:rise 1.2s 2s both}
+@keyframes rise{from{opacity:0;translate:0 200px;scale:.8}}
+.ring{position:absolute;left:calc(50% - 30vh);top:18%;width:60vh;height:60vh;border:3px dashed #22d3ee;border-radius:50%;animation:spin 20s linear infinite}
+.ring.two{scale:1.3;border:1px solid #22d3ee66;border-top:8px solid #22d3ee;animation:spin 7s linear infinite reverse}
+@keyframes spin{to{rotate:360deg}}
+.tag{position:absolute;z-index:2;background:#fff;color:#000;padding:8px 18px;font-weight:600;border-radius:30px;animation:float 3s ease-in-out infinite}
+.t1{left:12%;top:40%}.t2{right:12%;top:32%;animation-delay:-1s}.t3{right:18%;top:56%;animation-delay:-2s}
+@keyframes float{50%{translate:0 -20px}}
+.btn{animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #22d3ee99}100%{box-shadow:0 0 0 16px #22d3ee00}}
+.glow{position:fixed;width:300px;height:300px;margin:-150px;border-radius:50%;background:radial-gradient(#22d3ee33,transparent 70%);pointer-events:none;z-index:8;left:-300px;top:0}
+.js .rv{opacity:0;transform:translateY(80px)}
+.js .rv{transition:opacity .8s,transform .8s}
+.js .rv.in{opacity:1;transform:none}
+.js .bar u{transform:scaleX(0);transform-origin:left;transition:transform 1.5s .3s}
+.js .bar.in u{transform:none}
+@media(max-width:600px){.tag{font-size:11px;padding:5px 10px}.t1{left:3%}.t2{right:3%}.t3{right:3%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.loader{display:none}}
+.bar i,nav strong{color:#ffffff}
+article:hover em{color:#fff}
